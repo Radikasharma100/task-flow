@@ -26,5 +26,4 @@ interface TaskRepository : JpaRepository<Task, Long>, JpaSpecificationExecutor<T
     fun countByStatus(@Param("projectId") projectId: Long): List<StatusCount>
 
     fun countByProjectIdAndDueDateBeforeAndStatusNot(projectId: Long, date: LocalDate, status: TaskStatus): Long
-
 }
