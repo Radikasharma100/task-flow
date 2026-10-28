@@ -56,6 +56,6 @@ class SeedDataLoader(
             Task("Launch checklist", null, TaskStatus.TODO, TaskPriority.HIGH, null, null, project),
         ).forEach(taskRepository::save)
 
-        log.info("Seeded sample data. Log in with {} / {}", email, password)
+        log.info("Seeded sample data. Sample user: {}", email)
     }
 }

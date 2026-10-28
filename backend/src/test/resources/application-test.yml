@@ -1,0 +1,11 @@
+# Test-only settings. The JWT key below is a throwaway value used exclusively by the test suite.
+spring:
+  datasource:
+    url: jdbc:h2:mem:taskflow-test;DB_CLOSE_DELAY=-1
+
+taskflow:
+  jwt:
+    secret: dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLXRhc2tmbG93LWludGVncmF0aW9uLXRlc3Rz
+    expiration-minutes: 60
+  seed:
+    enabled: false
