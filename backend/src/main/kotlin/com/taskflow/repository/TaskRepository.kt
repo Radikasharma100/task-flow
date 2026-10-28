@@ -10,11 +10,11 @@ import java.time.LocalDate
 
 interface StatusCount {
     val status: TaskStatus
-    val count: Long
+    val total: Long
 }
 
 interface TaskRepository : JpaRepository<Task, Long>, JpaSpecificationExecutor<Task> {
-    @Query("select t.status as status, count(t) as count from Task t where t.project.id = :projectId group by t.status")
+    @Query("select t.status as status, count(t) as total from Task t where t.project.id = :projectId group by t.status")
     fun countByStatus(@Param("projectId") projectId: Long): List<StatusCount>
 
     fun countByProjectIdAndDueDateBeforeAndStatusNot(projectId: Long, date: LocalDate, status: TaskStatus): Long

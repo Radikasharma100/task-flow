@@ -26,7 +26,6 @@ const EXPIRED_MESSAGE = 'Your session has expired. Please log in again.';
 function readInitialSession(): { token: string | null; expired: boolean } {
   const stored = tokenStorage.get();
   if (stored && isTokenExpired(stored)) {
-    tokenStorage.clear();
     return { token: null, expired: true };
   }
   return { token: stored, expired: false };
@@ -49,6 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     [queryClient],
   );
+
+  // Drop an already-expired token found at start-up (kept out of the state initialiser so it stays pure).
+  useEffect(() => {
+    if (initial.expired) tokenStorage.clear();
+  }, [initial.expired]);
 
   // Backend said 401 → drop the session; ProtectedRoute then redirects to /login.
   useEffect(() => {

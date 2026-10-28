@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { errorMessage } from '../api/errors';
 import type { Task, TaskQuery, TaskStatus, UserSummary } from '../api/types';
@@ -68,6 +68,13 @@ function ProjectBoard({ projectId }: { projectId: number }) {
     });
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
   }, [allTasks.data]);
+
+  // If the current page no longer exists (e.g. its last task was deleted), step back to the last page.
+  useEffect(() => {
+    if (tasks.data && page > 0 && page >= tasks.data.totalPages) {
+      setPage(Math.max(0, tasks.data.totalPages - 1));
+    }
+  }, [tasks.data, page]);
 
   const filtersActive = filters.priority !== '' || filters.assigneeId !== '';
 

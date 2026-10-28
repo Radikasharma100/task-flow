@@ -148,7 +148,7 @@ class TaskServiceTest {
 
         assertThrows<ForbiddenException> { service.updateStatus(1L, 100L, TaskStatusRequest(TaskStatus.DONE)) }
         assertThrows<ForbiddenException> { service.deleteTask(1L, 100L) }
-        verify(exactly = 0) { taskRepository.delete(any()) }
+        verify(exactly = 0) { taskRepository.delete(any<Task>()) }
     }
 
     @Test

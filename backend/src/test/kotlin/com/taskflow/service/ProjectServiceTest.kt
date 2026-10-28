@@ -89,6 +89,6 @@ class ProjectServiceTest {
 
     private fun statusCount(taskStatus: TaskStatus, total: Long) = object : StatusCount {
         override val status = taskStatus
-        override val count = total
+        override val total = total
     }
 }

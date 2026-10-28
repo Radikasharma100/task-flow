@@ -93,6 +93,11 @@ class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception::class)
     fun handleUnexpected(ex: Exception, request: HttpServletRequest): ResponseEntity<ErrorResponse> {
+        // Spring MVC exceptions (415, 406, ResponseStatusException, ...) carry their own status — keep it.
+        if (ex is org.springframework.web.ErrorResponse) {
+            val status = HttpStatus.valueOf(ex.statusCode.value())
+            return build(status, ex.body.detail ?: status.reasonPhrase, request)
+        }
         log.error("Unhandled error on {} {}", request.method, request.requestURI, ex)
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred", request)
     }

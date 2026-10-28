@@ -47,7 +47,7 @@ class ProjectService(
     @Transactional(readOnly = true)
     fun getSummary(userId: Long, projectId: Long): ProjectSummaryResponse {
         requireOwnedProject(userId, projectId)
-        val counts = taskRepository.countByStatus(projectId).associate { it.status to it.count }
+        val counts = taskRepository.countByStatus(projectId).associate { it.status to it.total }
         val byStatus = TaskStatus.entries.associateWith { counts[it] ?: 0L }
         val overdue = taskRepository.countByProjectIdAndDueDateBeforeAndStatusNot(
             projectId,
