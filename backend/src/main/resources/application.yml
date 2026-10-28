@@ -17,6 +17,8 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+        # Loads lazy associations (e.g. task assignees) in batches to avoid N+1 queries when mapping pages.
+        default_batch_fetch_size: 50
 
 taskflow:
   jwt:

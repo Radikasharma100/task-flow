@@ -26,8 +26,8 @@ class DueDateSortStrategy : TaskSortStrategy {
 
     override fun orders(root: Root<Task>, cb: CriteriaBuilder, direction: Sort.Direction): List<Order> {
         val dueDate = root.get<java.time.LocalDate>("dueDate")
-        val nullsLast = cb.selectCase<Int>().`when`(cb.isNull(dueDate), 1).otherwise(0)
-        return listOf(cb.asc(nullsLast), direction.apply(cb, dueDate))
+        val nullsLast = cb.selectCase<Int>().`when`(cb.isNull(dueDate), cb.literal(1)).otherwise(cb.literal(0))
+        return listOf(cb.asc(nullsLast), direction.toOrder(cb, dueDate))
     }
 }
 
@@ -39,10 +39,10 @@ class PrioritySortStrategy : TaskSortStrategy {
     override fun orders(root: Root<Task>, cb: CriteriaBuilder, direction: Sort.Direction): List<Order> {
         val priority = root.get<TaskPriority>("priority")
         var rank = cb.selectCase<Int>()
-        TaskPriority.entries.forEach { rank = rank.`when`(cb.equal(priority, it), it.rank) }
-        return listOf(direction.apply(cb, rank.otherwise(0)))
+        TaskPriority.entries.forEach { rank = rank.`when`(cb.equal(priority, it), cb.literal(it.rank)) }
+        return listOf(direction.toOrder(cb, rank.otherwise(cb.literal(0))))
     }
 }
 
-private fun Sort.Direction.apply(cb: CriteriaBuilder, expression: jakarta.persistence.criteria.Expression<*>): Order =
+private fun Sort.Direction.toOrder(cb: CriteriaBuilder, expression: jakarta.persistence.criteria.Expression<*>): Order =
     if (isAscending) cb.asc(expression) else cb.desc(expression)

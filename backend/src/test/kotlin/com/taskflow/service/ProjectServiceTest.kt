@@ -87,8 +87,8 @@ class ProjectServiceTest {
         assertEquals(1L, summary.overdue)
     }
 
-    private fun statusCount(status: TaskStatus, count: Long) = object : StatusCount {
-        override val status = status
-        override val count = count
+    private fun statusCount(taskStatus: TaskStatus, total: Long) = object : StatusCount {
+        override val status = taskStatus
+        override val count = total
     }
 }

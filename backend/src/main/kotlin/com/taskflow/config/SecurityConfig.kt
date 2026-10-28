@@ -2,6 +2,7 @@ package com.taskflow.config
 
 import com.taskflow.security.JsonSecurityErrorHandlers
 import com.taskflow.security.JwtAuthenticationFilter
+import org.springframework.boot.web.servlet.FilterRegistrationBean
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.HttpMethod
@@ -40,6 +41,11 @@ class SecurityConfig(
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter::class.java)
         return http.build()
     }
+
+    /** The JWT filter runs inside the security chain only; stop Spring Boot from also registering it as a servlet filter. */
+    @Bean
+    fun jwtFilterRegistration(filter: JwtAuthenticationFilter): FilterRegistrationBean<JwtAuthenticationFilter> =
+        FilterRegistrationBean(filter).apply { isEnabled = false }
 
     @Bean
     fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
