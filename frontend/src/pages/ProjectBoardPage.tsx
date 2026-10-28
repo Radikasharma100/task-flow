@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { errorMessage } from '../api/errors';
+import { ApiError, errorMessage } from '../api/errors';
 import type { Task, TaskQuery, TaskStatus, UserSummary } from '../api/types';
 import { Button } from '../components/Button';
 import { Modal } from '../components/Modal';
@@ -96,6 +96,21 @@ function ProjectBoard({ projectId }: { projectId: number }) {
       },
     );
   };
+
+  // No access to (or no such) project: show one clear message instead of an unusable board.
+  const accessError = [tasks.error, summary.error].find(
+    (error) => error instanceof ApiError && (error.status === 403 || error.status === 404),
+  );
+  if (accessError) {
+    return (
+      <div className="page">
+        <Link to="/projects" className="back-link">
+          ← Projects
+        </Link>
+        <ErrorState message={errorMessage(accessError)} />
+      </div>
+    );
+  }
 
   const pendingStatusTaskId = updateStatus.isPending ? updateStatus.variables?.taskId : undefined;
 

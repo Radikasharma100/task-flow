@@ -41,7 +41,7 @@ export function LoginPage() {
     } catch (error) {
       const apiError = toApiError(error);
       setErrors(apiError.fieldErrors);
-      setFormError(apiError.message);
+      setFormError(Object.keys(apiError.fieldErrors).length > 0 ? null : apiError.message);
       setSubmitting(false);
     }
   };

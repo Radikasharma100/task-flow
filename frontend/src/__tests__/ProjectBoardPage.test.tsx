@@ -86,10 +86,17 @@ describe('ProjectBoardPage', () => {
     expect(await screen.findByText('No tasks in this project yet.')).toBeInTheDocument();
   });
 
-  it('shows an error state with retry when loading tasks fails', async () => {
+  it('shows a single access-denied message for a project the user does not own', async () => {
     mockedTasks.list.mockRejectedValue(new ApiError('You do not have access to project 10', 403));
     renderBoard();
     expect(await screen.findByText('You do not have access to project 10')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'New task' })).not.toBeInTheDocument();
+  });
+
+  it('shows an error state with retry when loading tasks fails for other reasons', async () => {
+    mockedTasks.list.mockRejectedValue(new ApiError('Unable to reach the server. Please check your connection and try again.', 0));
+    renderBoard();
+    expect(await screen.findByText('Unable to reach the server. Please check your connection and try again.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 });

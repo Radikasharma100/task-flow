@@ -70,7 +70,7 @@ export function TaskForm({ task, assigneeSuggestions = [], onSubmit, onCancel, o
     } catch (error) {
       const apiError = toApiError(error);
       setErrors(apiError.fieldErrors as Errors);
-      setFormError(apiError.message);
+      setFormError(Object.keys(apiError.fieldErrors).length > 0 ? null : apiError.message);
     } finally {
       setSubmitting(false);
     }

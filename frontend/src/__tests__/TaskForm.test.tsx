@@ -59,7 +59,8 @@ describe('TaskForm', () => {
     await user.click(screen.getByRole('button', { name: 'Create task' }));
 
     expect(await screen.findByText("No registered user with email 'x@y.com'")).toBeInTheDocument();
-    expect(screen.getByText('Validation failed')).toBeInTheDocument();
+    // The field message is enough; the generic banner is not repeated.
+    expect(screen.queryByText('Validation failed')).not.toBeInTheDocument();
   });
 
   it('pre-fills values when editing and asks for confirmation before deleting', async () => {
