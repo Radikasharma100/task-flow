@@ -259,15 +259,3 @@ On the frontend, the **API layer** (`api/`) acts as a gateway/adapter around axi
 
 ---
 
-## What I would do next
-
-The optional bonus items were not implemented:
-
-- Docker Compose to start backend, frontend and PostgreSQL with one command
-- OpenAPI/Swagger documentation
-- Database migrations with Flyway or Liquibase (instead of Hibernate schema generation)
-- A GitHub Actions workflow that builds and runs the tests
-- An activity log on tasks (who changed the status and when)
-
-Other improvements: drag-and-drop between columns, a user-directory endpoint for picking assignees, refresh tokens,
-and end-to-end browser tests (e.g. Playwright).
